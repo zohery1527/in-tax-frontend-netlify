@@ -1,15 +1,17 @@
-import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-dom'
+import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout/Layout'
 import { AuthProvider, useAuth } from './hooks/useAuth'
 import AuditLogs from './pages/AuditLogs'
 import Dashboard from './pages/Dashboard'
+import DeclarationDetailPage from './pages/DeclarationDetailPage'
 import Declarations from './pages/Declarations'
 import Login from './pages/Login'
 import NIFValidation from './pages/NIFValidation'
+import PaymentDetailPage from './pages/PaymentDetailPage'
 import Payments from './pages/Payments'
 import SystemConfig from './pages/SystemConfig'
+import UserDetailPage from './pages/UserDetailPage'
 import Users from './pages/Users'
-
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth()
   
@@ -43,6 +45,9 @@ function App() {
             <Route path="nif" element={<NIFValidation />} />
             <Route path="audit" element={<AuditLogs />} />
             <Route path="system" element={<SystemConfig />} />
+            <Route path="users/:userId" element={<UserDetailPage />} />
+            <Route path="declarations/:declarationId" element={<DeclarationDetailPage />} />
+            <Route path="payments/:paymentId" element={<PaymentDetailPage />} />
           </Route>
           
           <Route path="/" element={<Navigate to="/admin" />} />

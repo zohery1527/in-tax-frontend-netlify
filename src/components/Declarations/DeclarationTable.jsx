@@ -1,9 +1,9 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import Swal from 'sweetalert2'
-
 const DeclarationTable = ({ declarations, loading, pagination, onValidate, onPageChange }) => {
   const [validatingId, setValidatingId] = useState(null)
-
+  const navigate = useNavigate()
   // Icônes SVG simples
   const Icons = {
     Calendar: ({ className = "h-4 w-4" }) => (
@@ -226,6 +226,7 @@ const DeclarationTable = ({ declarations, loading, pagination, onValidate, onPag
                     <button
                       className="inline-flex items-center px-3 py-1.5 border border-gray-300 text-sm rounded-md text-gray-700 bg-white hover:bg-gray-50"
                       title="Voir les détails"
+                      onClick={() => navigate(`/admin/declarations/${declaration.id}`)}
                     >
                       <Icons.Eye />
                     </button>

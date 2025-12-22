@@ -1,7 +1,7 @@
 import axios from 'axios'
 
-// import.meta.env.VITE_API_URL ||
-const API_BASE_URL = 'https://in-tax-mobile.onrender.com'
+// import.meta.env.VITE_API_URL ||'https://in-tax-mobile.onrender.com/api''https://dgi-backend.onrender.com/api' 'http://localhost:5000/api'
+const API_BASE_URL =  'https://dgi-backend.onrender.com/api'
 
 const api = axios.create({
   baseURL: API_BASE_URL,
